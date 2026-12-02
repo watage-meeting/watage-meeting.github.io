@@ -2111,14 +2111,29 @@ body.flyer-modal-open {
   }
   .news-row {
     display: grid;
-    grid-template-columns: auto 1fr auto;
-    gap: 10px 12px;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "date badge arrow" "title title arrow";
+    gap: 7px 10px;
     align-items: center;
-    padding: 16px 18px;
+    padding: 14px 18px;
   }
   .news-row .date {
-    display: none;
+    display: block;
+    grid-area: date;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--muted);
+    white-space: nowrap;
   }
+  .news-row .badge {
+    grid-area: badge;
+    justify-self: start;
+    font-size: 11px;
+    padding: 3px 9px;
+  }
+  .news-row strong { grid-area: title; }
+  .news-row .arrow { grid-area: arrow; }
   .news-row strong {
     font-size: 15px;
     line-height: 1.5;
