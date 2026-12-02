@@ -2787,3 +2787,25 @@ a.news-row:focus-visible {
   margin-bottom: 8px;
   line-height: 1.8;
 }
+
+/* FAQ and donation pages */
+.support-content { max-width: 880px; display: grid; gap: 32px; }
+.support-panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-card); padding: clamp(20px, 4vw, 40px); box-shadow: var(--shadow-soft); min-width: 0; scroll-margin-top: 112px; }
+.support-panel h2, .faq-group h2 { margin: 0 0 18px; font-size: var(--text-2xl); }
+.support-panel p { line-height: 1.9; }
+.support-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 10px; }
+.support-email { overflow-wrap: anywhere; }
+.support-email a, .faq-link, .news-detail-body a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+.support-notes { margin: 24px 0 0; padding: 18px 20px 18px 36px; background: var(--mist); border-radius: 14px; font-size: var(--text-sm); line-height: 1.8; }
+.faq-group { scroll-margin-top: 112px; min-width: 0; }
+.faq-item { background: #fff; border: 1px solid var(--line); border-radius: 18px; margin: 12px 0; box-shadow: var(--shadow-soft); overflow: hidden; }
+.faq-item summary { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 12px; padding: 18px 22px; font-weight: 700; cursor: pointer; list-style: none; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; font-size: 1.5rem; color: var(--green); }
+.faq-item[open] summary::after { content: "−"; }
+.faq-item summary:focus-visible { outline: 2px solid var(--green); outline-offset: -3px; }
+.faq-q { font-weight: 900; color: var(--green); }
+.faq-answer { padding: 4px 22px 20px; border-top: 1px solid var(--line); line-height: 1.9; }
+.faq-answer p { margin: 14px 0 0; }
+@media (min-width: 951px) and (max-width: 1150px) { .nav { gap: 14px; } .navlinks { gap: 12px; } .navlinks a { white-space: nowrap; } .brand-logo { width: 180px; } .navlinks .pill { padding: 0 12px; } }
+@media (max-width: 650px) { .support-actions .btn { width: 100%; min-width: 0; } .faq-item summary { padding: 16px; gap: 9px; } .faq-answer { padding: 4px 16px 16px; } }
