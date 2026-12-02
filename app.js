@@ -35,29 +35,68 @@
     });
   }
 
-  // Reveal blocks as they approach the viewport, without a separate fast observer.
+  // Reveal approaching content in its actual visual order.
   function initScrollReveals() {
-    const elements = document.querySelectorAll(".reveal");
+    const elements = Array.from(document.querySelectorAll(".reveal"));
     if (!elements.length) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motion.matches || !window.requestAnimationFrame) return;
   
-    // Always show content when observation is unavailable or motion is reduced.
-    if (!("IntersectionObserver" in window) ||
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      elements.forEach((el) => el.classList.add("visible"));
-      return;
+    const pending = new Set();
+    let frame = 0;
+    const viewportHeight = () => window.innerHeight || document.documentElement.clientHeight;
+    const revealAhead = () => Math.min(120, Math.max(64, viewportHeight() * 0.14));
+  
+    // Content already visible on load, or above a restored scroll position,
+    // never needs to wait for animation.
+    const initialLimit = viewportHeight() + revealAhead();
+    elements.forEach((el) => {
+      if (el.getBoundingClientRect().top > initialLimit) pending.add(el);
+    });
+    pending.forEach((el) => el.classList.add("reveal-pending"));
+    if (!pending.size) return;
+  
+    function show(el, instant = false) {
+      if (!pending.delete(el)) return;
+      if (instant) el.classList.remove("reveal-pending");
+      el.classList.add("visible");
     }
   
-    const observer = new IntersectionObserver(
-      (entries, observerInstance) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("visible");
-          observerInstance.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.01, rootMargin: "100px 0px 0px 0px" },
-    );
-    elements.forEach((el) => observer.observe(el));
+    function update() {
+      frame = 0;
+      if (motion.matches) {
+        Array.from(pending).forEach((el) => show(el, true));
+        return;
+      }
+      const height = viewportHeight();
+      const limit = height + revealAhead();
+      // Read geometry first, in visual order rather than observer callback order.
+      const ready = Array.from(pending)
+        .map((el) => ({ el, rect: el.getBoundingClientRect() }))
+        .filter(({ rect }) => rect.top <= limit)
+        .sort((a, b) => a.rect.top - b.rect.top || a.rect.left - b.rect.left);
+      // No stagger: nearby headings, text and cards begin together.
+      ready.forEach(({ el, rect }) => show(el, rect.bottom <= 0));
+    }
+  
+    function schedule() {
+      if (pending.size && !frame) frame = window.requestAnimationFrame(update);
+    }
+  
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    window.addEventListener("pageshow", schedule);
+    if (motion.addEventListener) motion.addEventListener("change", schedule);
+  
+    // Keyboard focus must never land on a visually hidden link.
+    document.addEventListener("focusin", (event) => {
+      let el = event.target;
+      while (el) {
+        if (pending.has(el)) show(el, true);
+        el = el.parentElement;
+      }
+    });
+    schedule();
   }
 
   // Duplicate the cards once and pause the animation when not visible.

@@ -1700,14 +1700,25 @@ body.flyer-modal-open {
 .for-you h2 {
   color: #fff;
 }
+/* Content stays visible if JavaScript is unavailable. */
 .reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: 0.75s ease;
-}
-.reveal.visible {
   opacity: 1;
   transform: none;
+}
+.reveal.reveal-pending {
+  transition: opacity .38s ease-out, transform .38s ease-out;
+}
+.reveal.reveal-pending:not(.visible) {
+  opacity: 0;
+  transform: translateY(12px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal.reveal-pending,
+  .reveal.reveal-pending:not(.visible) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 .seeds {
   position: fixed;
@@ -2427,58 +2438,6 @@ body.flyer-modal-open {
   background-size: 8px 2px;
   padding-bottom: 0.35em;
 }
-.home-message .message-card.reveal > *:not(.message-heading) {
-  opacity: 0;
-  transform: translateY(22px);
-  transition:
-    opacity 0.75s ease,
-    transform 0.75s ease;
-}
-.home-message .message-card.reveal .message-heading {
-  opacity: 0;
-  transform: translateY(22px);
-  transition:
-    opacity 0.75s ease,
-    transform 0.75s ease;
-}
-.home-message .message-card.reveal .message-heading-art {
-  opacity: 0;
-  animation: none;
-}
-.home-message .message-card.visible > *:not(.message-heading),
-.home-message .message-card.visible .message-heading {
-  opacity: 1;
-  transform: none;
-}
-.home-message .message-card.visible .message-heading-art {
-  opacity: 0.88;
-  animation: message-seed-drift 8s ease-in-out infinite;
-}
-.home-message .message-card.visible > .kicker {
-  transition-delay: 0.05s;
-}
-.home-message .message-card.visible > .message-heading {
-  transition-delay: 0.12s;
-}
-.home-message .message-card.visible > .message-heading + p {
-  transition-delay: 0.22s;
-}
-.home-message .message-card.visible > .message-quote-box {
-  transition-delay: 0.34s;
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-}
-.home-message .message-card.visible > .message-quote-box + p {
-  transition-delay: 0.46s;
-}
-.home-message .message-card.visible > .message-emphasis {
-  transition-delay: 0.58s;
-}
-.home-message .message-card.visible > .message-emphasis + p {
-  transition-delay: 0.68s;
-}
-.home-message .message-card.visible > .message-sign {
-  transition-delay: 0.8s;
-}
 @keyframes message-seed-drift {
   0%,
   100% {
@@ -2715,16 +2674,8 @@ body.flyer-modal-open {
   .activity-slide {
     scroll-snap-align: start;
   }
-  .message-heading-art,
-  .home-message .message-card.visible .message-heading-art {
+  .message-heading-art {
     animation: none;
-  }
-  .home-message .message-card.reveal > *:not(.message-heading),
-  .home-message .message-card.reveal .message-heading,
-  .home-message .message-card.reveal .message-heading-art {
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
 }
 
