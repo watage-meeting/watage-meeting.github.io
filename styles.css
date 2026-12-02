@@ -2820,3 +2820,19 @@ a.news-row:focus-visible {
   .home-faq .faq-item summary { font-size: .95rem; }
   .home-faq-actions .btn { width: 100%; }
 }
+
+/* Clearly separate online donations from direct bank transfers. */
+.donate .donation-options { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.donation-method { display: grid; gap: 12px; min-width: 0; text-align: left; }
+.donation-method h3 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: clamp(19px, 2.4vw, 24px); line-height: 1.5; color: #fff; }
+.donation-method h3 svg { flex: 0 0 24px; width: 24px; height: 24px; }
+.donate .donation-method .donation-method-description { margin: 0 0 4px; max-width: none; font-size: 14px; line-height: 1.7; color: #fff; }
+.donation-method-divider { display: flex; align-items: center; gap: 16px; color: #fff; font-size: 13px; }
+.donation-method-divider::before, .donation-method-divider::after { content: ""; flex: 1; height: 1px; background: rgba(255, 255, 255, .48); }
+.donation-method .donation-bank { margin-top: 0; }
+@media (max-width: 650px) {
+  .donate .donation-options { gap: 22px; }
+  .donation-method { gap: 10px; }
+  .donation-method .donation-amount { min-height: 60px; }
+  .donation-method .donation-other { padding-top: 6px; }
+}
