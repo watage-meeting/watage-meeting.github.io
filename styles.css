@@ -2809,3 +2809,35 @@ a.news-row:focus-visible {
 .faq-answer p { margin: 14px 0 0; }
 @media (min-width: 951px) and (max-width: 1150px) { .nav { gap: 14px; } .navlinks { gap: 12px; } .navlinks a { white-space: nowrap; } .brand-logo { width: 180px; } .navlinks .pill { padding: 0 12px; } }
 @media (max-width: 650px) { .support-actions .btn { width: 100%; min-width: 0; } .faq-item summary { padding: 16px; gap: 9px; } .faq-answer { padding: 4px 16px 16px; } }
+
+/* A distinct, accessible bank-transfer option on the home page. */
+.donation-bank {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 13px;
+  min-height: 82px;
+  margin-top: 12px;
+  padding: 16px 20px;
+  border: 1px solid #f5d77c;
+  border-radius: 20px;
+  background: #fff2c9;
+  color: #24583f;
+  text-decoration: none;
+  text-align: left;
+  box-shadow: 0 8px 22px rgba(5, 49, 39, 0.13);
+  transition: background .2s ease, box-shadow .2s ease;
+}
+.donation-bank:hover { background: #ffeab0; box-shadow: 0 10px 25px rgba(5, 49, 39, .22); }
+.donation-bank:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.donation-bank-icon { width: 28px; height: 28px; }
+.donation-bank-copy { display: grid; gap: 4px; min-width: 0; }
+.donation-bank-copy strong { font-size: 1.1rem; font-weight: 800; line-height: 1.45; }
+.donation-bank-copy small { font-size: .8rem; font-weight: 600; line-height: 1.5; }
+.donation-bank-arrow { font-size: 1.3rem; font-weight: 800; }
+@media (max-width: 650px) {
+  .donation-bank { width: 100%; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 10px; min-height: 78px; padding: 14px; margin-top: 10px; }
+  .donation-bank-icon { width: 24px; height: 24px; }
+  .donation-bank-copy strong { font-size: clamp(.92rem, 4vw, 1.1rem); }
+}
