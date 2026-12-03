@@ -2291,12 +2291,9 @@ body.flyer-modal-open {
 }
 .activity-detail img {
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-.activity-detail:hover img {
-  transform: scale(1.025);
+  height: auto;
+  flex: 0 0 auto;
+  object-fit: contain;
 }
 .activity-detail-copy {
   display: flex;
