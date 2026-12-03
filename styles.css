@@ -2818,9 +2818,17 @@ a.news-row:focus-visible {
   .home-faq-actions .btn { width: 100%; }
 }
 
-/* Clearly separate online donations from direct bank transfers. */
-.donate .donation-options { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-.donation-method { display: grid; gap: 12px; min-width: 0; text-align: left; }
+/* Compact homepage donation layout. Reset the global section padding on nested methods. */
+.donate { padding: 44px 48px; margin-bottom: 48px; border-radius: 36px; }
+.donate-grid { gap: 28px; }
+.donate .kicker { margin-bottom: 8px; }
+.donate h2 { margin-bottom: 12px; }
+.donate-grid > div:first-child > p:not(.kicker) { margin-top: 0; margin-bottom: 0; }
+.donate .donation-options { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.donation-method { display: grid; gap: 8px; padding: 0; min-width: 0; text-align: left; }
+.donate .donation-method .donation-amount { min-height: 52px; padding: 8px 16px; }
+.donate .donation-method .donation-other { padding-top: 2px; min-height: 44px; display: grid; place-items: center; }
+.donate .donation-method .donation-bank { min-height: 64px; padding: 10px 14px; }
 .donation-method h3 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: clamp(19px, 2.4vw, 24px); line-height: 1.5; color: #fff; }
 .donation-method h3 svg { flex: 0 0 24px; width: 24px; height: 24px; }
 .donate .donation-method .donation-method-description { margin: 0 0 4px; max-width: none; font-size: 14px; line-height: 1.7; color: #fff; }
@@ -2828,8 +2836,13 @@ a.news-row:focus-visible {
 .donation-method-divider::before, .donation-method-divider::after { content: ""; flex: 1; height: 1px; background: rgba(255, 255, 255, .48); }
 .donation-method .donation-bank { margin-top: 0; }
 @media (max-width: 650px) {
-  .donate .donation-options { gap: 22px; }
-  .donation-method { gap: 10px; }
-  .donation-method .donation-amount { min-height: 60px; }
-  .donation-method .donation-other { padding-top: 6px; }
+  .donate { padding: 24px 16px; margin-bottom: 24px; border-radius: 26px; }
+  .donate-grid { gap: 20px; }
+  .donate h2 { font-size: clamp(1.5rem, 6vw, 1.85rem); }
+  .donate-grid > div:first-child > p:not(.kicker) { font-size: 1rem; line-height: 1.65; }
+  .donate .donation-options { gap: 10px; }
+  .donate .donation-method .donation-method-description { text-align: left; margin-bottom: 0; }
+  .donation-method { gap: 7px; }
+  .donate .donation-method .donation-amount { min-height: 48px; padding: 8px 14px; }
+  .donate .donation-method .donation-bank { min-height: 60px; padding: 10px 12px; }
 }
